@@ -1196,7 +1196,7 @@ matrix[0][1] = 2;
    ```
 
 3. String name;
-   int age; - It is non static variable
+   int age;      - It is non static variable
 
 They both has its own copy and the copies are
 
@@ -1246,7 +1246,7 @@ They both has its own copy and the copies are
    }
    ```
 
-3. `static String college = "C-DAC";` It is the static variable and it not belog t the object.
+3. `static String college = "C-DAC";` It is the static variable and it not belong to the object.
 
 4. And it is directly access by the class `System.out.println(Student.college);`
 
@@ -1254,7 +1254,7 @@ They both has its own copy and the copies are
    . - to access a class
    college - static variable name
 
-# Methods
+## Methods
 
 ## What is method?
 
@@ -1363,6 +1363,7 @@ vi Break large programs into smaller tasks
     public int getAge() {
         return age;
     }
+   }
 
    public static void main(String[] args) {
 
@@ -1418,3 +1419,602 @@ vi Break large programs into smaller tasks
 - Hirerarchial inheritance
 - Multiple inheritance
 - Hybrid inheritance
+
+#### Single inheritance
+
+1. One child class inherits from one parent class.
+
+2. Example
+
+   ```
+   class Animal {
+
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+ }
+
+class Dog extends Animal {
+
+    void bark() {
+        System.out.println("Dog is barking");
+    }
+ }
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+
+        d.eat();
+        d.bark();
+    }
+   }
+   
+   ``
+
+#### Multilevel inheritance
+
+1. One class inherits from another class, and a third class inherits from the second class.
+
+2. Example
+
+   ```
+   class Animal {
+
+    void eat() {
+        System.out.println("Eating");
+    }
+ }
+
+class Dog extends Animal {
+
+    void bark() {
+        System.out.println("Barking");
+    }
+ }
+
+class Puppy extends Dog {
+
+    void weep() {
+        System.out.println("Puppy is weeping");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Puppy p = new Puppy();
+
+        p.eat();
+        p.bark();
+        p.weep();
+    }
+ }
+   ``
+
+#### Hierarchical inheritance
+
+1. Multiple child classes inherit from the same parent class.
+
+2. Example
+
+```
+class Animal {
+
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+
+    void bark() {
+        System.out.println("Dog is barking");
+    }
+}
+
+class Cat extends Animal {
+
+    void meow() {
+        System.out.println("Cat is meowing");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+        Cat c = new Cat();
+
+        d.eat();
+        d.bark();
+
+        c.eat();
+        c.meow();
+    }
+}
+```
+
+#### Multiple inheritance
+
+1. One child class inherits features from multiple parent classes.
+
+2. Example
+
+```
+interface Father {
+
+    void property();
+}
+
+interface Mother {
+
+    void care();
+}
+
+class Child implements Father, Mother {
+
+    public void property() {
+        System.out.println("Father's property");
+    }
+
+    public void care() {
+        System.out.println("Mother's care");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        c.property();
+        c.care();
+    }
+}
+```
+
+#### Hybrid inheritance
+
+1. A combination of two or more types of inheritance.
+
+2. Java does not support every hybrid inheritance structure using classes alone. It can achieve hybrid inheritance using interfaces.
+
+## Super
+
+1. The super keyword in Java is used to refer to the immediate parent class object.
+
+2. We mainly use super for three purposes:
+
+- Accessing parent class variables.
+- Calling parent class methods.
+- Calling parent class constructors.
+
+### Accessing parent class variables using super
+
+1. Suppose both parent and child classes have a variable with the same name.
+
+2. Example
+```
+class Parent {
+
+    int x = 100;
+}
+
+class Child extends Parent {
+
+    int x = 200;
+
+    void display() {
+
+        System.out.println(x);
+        System.out.println(super.x);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        c.display();
+    }
+}
+```
+
+### Calling parent class methods using super
+
+1. Suppose the parent and child both have methods with the same name.
+
+2. Example
+```
+class Animal {
+
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+
+    void sound() {
+        System.out.println("Dog barks");
+    }
+
+    void display() {
+
+        sound();
+
+        super.sound();
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+
+        d.display();
+    }
+}
+```
+
+### Calling parent class constructors using super()
+
+1. This is very important for interviews and JDBC-related Java understanding.
+
+2. A constructor is a special member used to initialize an object.
+
+3. Example
+```
+class Parent {
+
+    Parent() {
+        System.out.println("Parent constructor");
+    }
+}
+
+class Child extends Parent {
+
+    Child() {
+        super();
+
+        System.out.println("Child constructor");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+    }
+}
+```
+
+### Difference between this() and super()
+
+    this()	                          |              super()
+---------------------------------------------------------------------------
+- Calls current class constructor	  |      Calls parent class constructor
+- Refers to current class	           |          Refers to parent class
+- Must be first statement	           |          Must be first statement
+
+1. You cannot use both this() and super() directly in the same constructor because both must be the first statement.
+
+## Special methods in inheritance
+
+### Finals
+
+1. The final keyword is used to restrict modifications.
+
+2. It can be used with:
+
+- Variables
+- Methods
+- Classes
+
+#### Final method
+
+1. A final method cannot be overridden by a child class.
+
+2. Program
+```
+class Parent {
+
+    final void display() {
+        System.out.println("Parent display");
+    }
+}
+
+class Child extends Parent {
+
+    // Cannot override final method
+    // void display() {
+    //     System.out.println("Child display");
+    // }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+        c.display();
+    }
+}
+```
+3. If you uncomment the child's display() method, Java produces a compilation error.
+
+#### Final Class
+
+1. A final class cannot be inherited.
+
+2. Program
+```
+final class Animal {
+
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+// Compilation error
+class Dog extends Animal {
+
+}
+```
+
+#### Final varaible
+
+1. A final variable cannot be reassigned after initialization.
+
+2. Example
+```
+class Main {
+
+    public static void main(String[] args) {
+
+        final int x = 100;
+
+        System.out.println(x);
+
+        // x = 200; // Compilation error
+    }
+}
+```
+
+### Static
+
+1. A static method belongs to the class rather than an individual object.
+
+2. Important: Static methods are not overridden. They are hidden when a child declares a static method with the same signature.
+
+3. Program
+```
+class Parent {
+
+    static void display() {
+        System.out.println("Parent static method");
+    }
+}
+
+class Child extends Parent {
+
+    static void display() {
+        System.out.println("Child static method");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Parent p = new Child();
+
+        p.display();
+    }
+}
+```
+4. Because static method selection depends on the reference type, not the actual object type.
+
+### Private
+
+1. A private method belongs only to the class in which it is declared.
+
+2. It cannot be directly accessed by a child class.
+
+3. Example
+```
+class Parent {
+
+    private void display() {
+        System.out.println("Parent private method");
+    }
+}
+
+class Child extends Parent {
+
+    void show() {
+        // display(); // Compilation error
+        System.out.println("Child show method");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        c.show();
+    }
+}
+```
+
+4. Important: A private method is not inherited in the normal sense and cannot be overridden.
+
+## Method Overriding
+
+1. Method overriding happens when a child class provides its own implementation of a method that is already defined in its parent class.
+
+2. Keywords of the method overriding
+
+- extends establishes inheritance.
+- display() is overridden in the child.
+- @Override indicates that we intend to override a parent method.
+
+3. Example
+```
+class Animal {
+
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Cat meows");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+        Cat c = new Cat();
+
+        d.sound();
+        c.sound();
+    }
+}
+```
+
+### Rules of method overloading
+
+1. Inheritance is required.
+
+2. Method name must be the same.
+
+3. Parameter list must be the same.
+
+4. Return type must be the same or a compatible covariant return type.
+
+5. Access level cannot be more restrictive than the parent method.
+
+6. Static methods are not overridden; they are hidden.
+
+7. Private methods are not overridden.
+
+8. Constructors cannot be overridden.
+
+### Method overriding vs method overloading
+
+Method Overriding	                  |             Method Overloading
+---------------------------------------------------------------------------
+Requires inheritance	               |           Inheritance not required
+Same method name	                  |              Same method name
+Same parameters	                  |            Different parameters
+Runtime polymorphism                |        	Compile-time polymorphism
+Child changes parent behaviour	   |        Multiple versions of a method
+
+## Polymorphism
+
+1. Polymorphism means one name, many forms.
+
+2. In Java, the same method call can produce different behaviours depending on the object.
+
+3. There are two main types:
+
+- Compile-time polymorphism – Method Overloading.
+- Runtime polymorphism – Method Overriding.
+
+### Understand with a real-world example
+
+1. Consider an Animal.
+- Dog makes a barking sound.
+- Cat makes a meowing sound.
+- Cow makes a mooing sound.
+
+2. All have the same method name: sound().
+
+3. But the output changes depending on the actual animal.
+
+### Example program
+
+```
+class Animal {
+
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Cat meows");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Animal a;
+
+        a = new Dog();
+        a.sound();
+
+        a = new Cat();
+        a.sound();
+    }
+}
+```
+1. Here Sound is overriden
+
+### Compile time vs Runtime polymorphism
+
+Compile-time	              |                     Runtime
+---------------------------------------------------------------------------
+Method overloading	        |                Method overriding
+Parameters differ	           |               Parameters remain same
+Compiler determines method	  |  Runtime object determines overridden method
+Inheritance not required	  |                Inheritance required
+
+
+
+
+
+
+
+
+
