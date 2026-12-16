@@ -1797,19 +1797,56 @@ class Main {
 
 2. Important: Static methods are not overridden. They are hidden when a child declares a static method with the same signature.
 
-3. Program
-```
-class Parent {
+3. There are four important concepts:
+1. Static variable
+2. Static method
+3. Static block
+4. Static vs Non-static
 
-    static void display() {
-        System.out.println("Parent static method");
+#### Static variable
+
+1. A static variable is shared among all objects of a class.
+
+2. Example
+```
+class Student {
+
+    int id;
+    String name;
+    static String college = "CDAC";
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println(id + " " + name + " " + college);
     }
 }
 
-class Child extends Parent {
+public class Main {
+    public static void main(String[] args) {
 
-    static void display() {
-        System.out.println("Child static method");
+        Student s1 = new Student(101, "Krishna");
+        Student s2 = new Student(102, "Arun");
+
+        s1.display();
+        s2.display();
+    }
+}
+```
+
+#### Static method
+
+1. A static method can be called using the class name without creating an object.
+
+2. Example
+```
+class Calculator {
+
+    static int add(int a, int b) {
+        return a + b;
     }
 }
 
@@ -1817,13 +1854,54 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Parent p = new Child();
+        int result = Calculator.add(10, 20);
 
-        p.display();
+        System.out.println(result);
     }
 }
 ```
-4. Because static method selection depends on the reference type, not the actual object type.
+2. We didn't create an object.
+
+3. Important rules of static methods
+- Can directly access static variables.
+- Can directly call static methods.
+- Cannot directly access non-static variables.
+- Cannot directly call non-static methods.
+- Cannot use this or super directly.
+
+4. Because a static method belongs to the class, not an individual object.
+
+#### Static block
+
+1. A static block executes automatically when the class is initialized, before its main() method executes in a normal standalone program.
+
+2. Example
+```
+class Main {
+
+    static {
+        System.out.println("Static block executed");
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Main method executed");
+    }
+}
+```
+2. Remember: Static blocks are useful for class-level initialization.
+
+#### Static vs Non-static
+
+Static	                                             Non-static
+
+Belongs to class	        |                      Belongs to object
+---------------------------------------------------------------------------
+One shared copy of static 	|     Each object has its own instancevariable 
+variable                    | 
+Called using class name     |          	Usually called using object
+No this keyword	            |                     Can use this
+No object required	        |                     Object required
 
 ### Private
 
@@ -2005,16 +2083,109 @@ public class Main {
 
 Compile-time	              |                     Runtime
 ---------------------------------------------------------------------------
-Method overloading	        |                Method overriding
-Parameters differ	           |               Parameters remain same
-Compiler determines method	  |  Runtime object determines overridden method
+Method overloading	          |                Method overriding
+Parameters differ	          |               Parameters remain same
+Compiler determines method	  |       Runtime object determines overridden method
 Inheritance not required	  |                Inheritance required
 
+# Upcasting and Downcasting
 
+## Upcasting
 
+1. Definition: Converting a child class object reference into a parent class reference.
 
+2. Consider two classes:
 
+- Parent class: Animal
+- Child class: Dog
 
+3. Example
+```
+public class Main {
+    public static void main(String[] args) {
 
+        Animal a = new Dog();
 
+        a.eat();
+    }
+}
+```
 
+4. `Animal a = new Dog();`
+
+Here:
+
+- Reference type = Animal
+- Actual object = Dog
+
+This is called upcasting.
+ 
+5. Important: The parent reference can access only methods available through the parent class reference (including overridden methods). It cannot directly access child-specific methods.
+
+## Downcating
+
+1. Definition: Converting a parent class reference back into a child class reference.
+
+2. Example
+```
+Animal a = new Dog();
+
+Dog d = (Dog) a;
+
+d.bark();
+```
+
+3. Downcasting is safe only when the actual object is compatible with the child type.
+
+## Differene b/w upcasting vs downcasting
+
+Upcasting	                      |            Downcasting
+-----------------------------------------------------------------------
+Child → Parent reference	      |      Parent → Child reference
+
+Implicit conversion	              |        Explicit cast required
+
+Generally safe	                  |      Can cause ClassCastException
+
+Child-specific methods unavailable |     Child-specific methods become
+through                            |                     accessible        reference                          |                      	                
+                                     
+## Dynamic Method Dispatch
+
+1. Java decides which overridden method to execute at runtime based on the actual object.
+
+2. Example
+```
+class Animal {
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+    void sound() {
+        System.out.println("Cat meows");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Animal a;
+
+        a = new Dog();
+        a.sound();
+
+        a = new Cat();
+        a.sound();
+    }
+}
+```
+
+2. Even though the reference type is always Animal, the actual object determines which overridden method runs.
